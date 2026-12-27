@@ -10,7 +10,7 @@ main{width:min(94%,1060px);margin:auto;padding:0 12px}
 .bar{background:#31413d;padding:9px 4%;font:13px monospace;color:#cad7bf}
 .bar:before{content:"";display:inline-block;width:8px;height:8px;background:#ef906b;box-shadow:16px 0 #ffda7c,32px 0 #96dfa4;margin-right:58px}
 header{display:flex;align-items:center;gap:18px;padding:23px 0;border-bottom:1px solid #40514e}
-header img{width:75px;border:2px solid #d9bc87;image-rendering:pixelated}
+header img{box-sizing:content-box;width:71px;border:2px solid #d9bc87;image-rendering:pixelated}
 h1,p{margin:0}
 h1{font-size:21px;letter-spacing:.08em}
 header p{font-size:30px;font-weight:bold}
@@ -44,7 +44,7 @@ nav{grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 21px}
 button{grid-column:span 2;padding:9px 6px;font-size:14px;gap:6px;justify-content:center}
 button:nth-child(n+4){grid-column:span 3}
 header{padding:16px 0;gap:12px}
-header img{width:58px}
+header img{width:54px}
 header p,h2{font-size:20px}
 h1{font-size:17px}
 a{gap:10px;padding:13px 10px;min-height:88px}
