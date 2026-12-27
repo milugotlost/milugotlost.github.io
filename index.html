@@ -10,7 +10,7 @@ main{width:min(94%,1060px);margin:auto;padding:0 12px}
 .bar{background:#31413d;padding:9px 4%;font:13px monospace;color:#cad7bf}
 .bar:before{content:"";display:inline-block;width:8px;height:8px;background:#ef906b;box-shadow:16px 0 #ffda7c,32px 0 #96dfa4;margin-right:58px}
 header{display:flex;align-items:center;gap:18px;padding:23px 0;border-bottom:1px solid #40514e}
-header img{box-sizing:content-box;width:71px;border:2px solid #d9bc87;image-rendering:pixelated}
+.frame{display:grid;align-items:center;aspect-ratio:775/1084;box-sizing:content-box;width:71px;border:2px solid #d9bc87;image-rendering:pixelated}
 h1,p{margin:0}
 h1{font-size:21px;letter-spacing:.08em}
 header p{font-size:30px;font-weight:bold}
@@ -44,7 +44,7 @@ nav{grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 21px}
 button{grid-column:span 2;padding:9px 6px;font-size:14px;gap:6px;justify-content:center}
 button:nth-child(n+4){grid-column:span 3}
 header{padding:16px 0;gap:12px}
-header img{width:54px}
+.frame{width:54px}
 header p,h2{font-size:20px}
 h1{font-size:17px}
 a{gap:10px;padding:13px 10px;min-height:88px}
@@ -55,11 +55,58 @@ em{font-size:12px;padding:2px 4px}
 footer,footer span{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){button,a{transition:none;transform:none!important}}
+.portrait{position:relative;width:100%;aspect-ratio:1}
+.portrait img,.blink{display:block;width:100%;image-rendering:pixelated}
+.blink,.note{position:absolute;opacity:0;pointer-events:none}
+.blink{inset:0}
+.note{right:7px;top:30%;width:10px;fill:#ffdb80}
+@media(prefers-reduced-motion:no-preference){
+  .portrait{animation:breathe 4s steps(2) infinite}
+  .blink{animation:blink 5.3s step-end infinite}
+  .note{animation:note 8s steps(10) infinite}
+  footer b{animation:pulse 3s ease-in-out infinite}
+  button[aria-selected=true]{animation:selectTab .35s ease-out}
+  .grid a{animation:enter .22s ease-out backwards}
+  .grid a:nth-child(2){animation-delay:35ms}
+  .grid a:nth-child(3){animation-delay:70ms}
+  .grid a:nth-child(4){animation-delay:105ms}
+  .grid a:nth-child(5){animation-delay:140ms}
+  .grid a:nth-child(6){animation-delay:175ms}
+  a:is(:hover,:focus-visible)::after{animation:nudge .6s steps(3) 2}
+  a:is(:hover,:focus-visible) i,button:is(:hover,:focus-visible) svg{animation:hop .42s steps(4)}
+  :is(#work,#archive) a:is(:hover,:focus-visible) i{animation-name:tilt}
+  :is(#social,#line) a:is(:hover,:focus-visible) i{animation-name:pop}
+}
+@keyframes breathe{50%{transform:translateY(-2px)}}
+@keyframes blink{0%,48%,100%{opacity:0}45%{opacity:1}}
+@keyframes note{
+  0%,64%{opacity:0;transform:translate(0,0)}
+  67%,76%{opacity:1}
+  81%,100%{opacity:0;transform:translate(5px,-22px)}
+}
+@keyframes pulse{50%{opacity:.55;text-shadow:0 0 7px #96dfa4}}
+@keyframes selectTab{from{box-shadow:inset 0 0 12px #ffda7866,0 0 6px #ffda7855}}
+@keyframes enter{from{opacity:0;translate:0 5px}}
+@keyframes nudge{50%{transform:translateX(3px)}}
+@keyframes hop{45%{transform:translateY(-4px)}}
+@keyframes tilt{30%{transform:rotate(-6deg)}70%{transform:rotate(5deg)}}
+@keyframes pop{50%{transform:scale(1.08)}}
 </style>
 <body>
 <div class="bar">milugotlost.github.io</div>
 <main>
-<header><img src="milu-pixel.png" style="aspect-ratio:775/1084;object-fit:contain" alt="戴著橘金耳機的鹿角女孩"><div><h1>迷路誌</h1><p>麋鹿找不到路</p></div></header>
+<header>
+<div class="frame"><div class="portrait">
+  <img src="milu-pixel.png" alt="戴著橘金耳機的鹿角女孩">
+  <svg class="blink" viewBox="0 0 284 284" aria-hidden="true" shape-rendering="crispEdges">
+    <path fill="#f8e8d9" d="M106 146h16v25h-16zM161 146h16v25h-16z"/>
+    <path fill="#42221e" d="M106 159h16v5h-16zM161 159h16v5h-16z"/>
+  </svg>
+  <svg class="note" viewBox="0 0 5 7" aria-hidden="true" shape-rendering="crispEdges">
+    <path d="M2 0h2v1h1v2H4V2H3v4H2v1H0V5h2z"/>
+  </svg>
+</div></div>
+<div><h1>迷路誌</h1><p>麋鹿找不到路</p></div></header>
 <nav role="tablist" aria-label="分類">
 
 <button hidden role="tab" id="t0" aria-controls="social"><svg aria-hidden="true" viewBox="0 0 8 7" shape-rendering="crispEdges"><path class="g" d="M1 0h1v1h-1z"/><path class="g" d="M2 0h1v1h-1z"/><path class="g" d="M3 0h1v1h-1z"/><path class="g" d="M4 0h1v1h-1z"/><path class="g" d="M5 0h1v1h-1z"/><path class="g" d="M6 0h1v1h-1z"/><path class="g" d="M0 1h1v1h-1z"/><path class="g" d="M7 1h1v1h-1z"/><path class="g" d="M0 2h1v1h-1z"/><path class="y" d="M2 2h1v1h-1z"/><path class="y" d="M5 2h1v1h-1z"/><path class="g" d="M7 2h1v1h-1z"/><path class="g" d="M0 3h1v1h-1z"/><path class="g" d="M7 3h1v1h-1z"/><path class="g" d="M1 4h1v1h-1z"/><path class="g" d="M2 4h1v1h-1z"/><path class="g" d="M3 4h1v1h-1z"/><path class="g" d="M5 4h1v1h-1z"/><path class="g" d="M6 4h1v1h-1z"/><path class="g" d="M7 4h1v1h-1z"/><path class="g" d="M3 5h1v1h-1z"/><path class="g" d="M4 5h1v1h-1z"/></svg>社群</button>
@@ -100,7 +147,7 @@ footer,footer span{font-size:12px}
 <a href="https://line.me/S/sticker/18469098/"><i><svg aria-hidden="true" viewBox="0 0 8 7" shape-rendering="crispEdges"><path class="g" d="M2 0h1v1h-1z"/><path class="g" d="M3 0h1v1h-1z"/><path class="g" d="M4 0h1v1h-1z"/><path class="g" d="M5 0h1v1h-1z"/><path class="g" d="M1 1h1v1h-1z"/><path class="g" d="M6 1h1v1h-1z"/><path class="g" d="M0 2h1v1h-1z"/><path class="y" d="M2 2h1v1h-1z"/><path class="y" d="M5 2h1v1h-1z"/><path class="g" d="M7 2h1v1h-1z"/><path class="g" d="M0 3h1v1h-1z"/><path class="g" d="M7 3h1v1h-1z"/><path class="g" d="M0 4h1v1h-1z"/><path class="y" d="M3 4h1v1h-1z"/><path class="y" d="M4 4h1v1h-1z"/><path class="g" d="M7 4h1v1h-1z"/><path class="g" d="M1 5h1v1h-1z"/><path class="g" d="M5 5h1v1h-1z"/><path class="g" d="M6 5h1v1h-1z"/><path class="g" d="M2 6h1v1h-1z"/><path class="g" d="M3 6h1v1h-1z"/><path class="g" d="M4 6h1v1h-1z"/></svg></i><div><strong>迷鹿貼圖</strong><p>LINE 貼圖</p></div></a>
 <a href="https://line.me/S/shop/sticker/author/2886390/top?lang=zh-Hant&amp;utm_source=gnsh_staut"><i><svg aria-hidden="true" viewBox="0 0 8 7" shape-rendering="crispEdges"><path class="g" d="M2 0h1v1h-1z"/><path class="g" d="M3 0h1v1h-1z"/><path class="g" d="M4 0h1v1h-1z"/><path class="g" d="M5 0h1v1h-1z"/><path class="g" d="M1 1h1v1h-1z"/><path class="g" d="M6 1h1v1h-1z"/><path class="g" d="M0 2h1v1h-1z"/><path class="y" d="M2 2h1v1h-1z"/><path class="y" d="M5 2h1v1h-1z"/><path class="g" d="M7 2h1v1h-1z"/><path class="g" d="M0 3h1v1h-1z"/><path class="g" d="M7 3h1v1h-1z"/><path class="g" d="M0 4h1v1h-1z"/><path class="y" d="M3 4h1v1h-1z"/><path class="y" d="M4 4h1v1h-1z"/><path class="g" d="M7 4h1v1h-1z"/><path class="g" d="M1 5h1v1h-1z"/><path class="g" d="M5 5h1v1h-1z"/><path class="g" d="M6 5h1v1h-1z"/><path class="g" d="M2 6h1v1h-1z"/><path class="g" d="M3 6h1v1h-1z"/><path class="g" d="M4 6h1v1h-1z"/></svg></i><div><strong>路痴的 LINE 貼圖一覽</strong><p>作者總覽</p></div></a>
 </div></section>
-<footer>SELECT　點選分類探索 <span>● ONLINE / MILU</span></footer>
+<footer>SELECT　點選分類探索 <span><b aria-hidden="true">●</b> ONLINE / MILU</span></footer>
 </main>
 <script>
 const tabs = [...document.querySelectorAll('button')]
